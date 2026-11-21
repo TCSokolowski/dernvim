@@ -26,6 +26,18 @@ end
 -- JDKs that projects compile and run against. jdtls itself runs on the newer JDK from PATH.
 local runtimes = {}
 if vim.env.DERNVIM_JDK17 then table.insert(runtimes, { name = 'JavaSE-17', path = vim.env.DERNVIM_JDK17, default = true }) end
+if vim.env.DERNVIM_JDK25 then table.insert(runtimes, { name = 'JavaSE-25', path = vim.env.DERNVIM_JDK25 }) end
+
+-- Projects whose Eclipse preferences were exported to a jdtls .prefs file (formatter + compiler warnings).
+-- A project matches when its root contains the marker file and the .prefs file exists.
+local project_prefs = {
+  { marker = 'build-aprove.xml', prefs = vim.fn.expand '~/dev/aprove_project/jdtls/aprove.prefs' },
+}
+local function prefs_for(root)
+  for _, p in ipairs(project_prefs) do
+    if vim.uv.fs_stat(root .. '/' .. p.marker) and vim.uv.fs_stat(p.prefs) then return p.prefs end
+  end
+end
 
 local function on_attach(_, bufnr)
   local jdtls = require 'jdtls'
@@ -50,14 +62,19 @@ vim.api.nvim_create_autocmd('FileType', {
     -- jdtls keeps per-project index data here; the hash keeps same-named projects apart.
     local workspace = vim.fn.stdpath 'cache' .. '/jdtls/' .. vim.fs.basename(root) .. '-' .. vim.fn.sha256(root):sub(1, 8)
 
+    local cmd = { 'jdtls', '-data', workspace }
+    -- AProVE is big; the jdtls wrapper's default heap (-Xmx1G) is too small for it.
+    if vim.uv.fs_stat(root .. '/build-aprove.xml') then table.insert(cmd, 2, '--jvm-arg=-Xmx4G') end
+
     require('jdtls').start_or_attach({
-      cmd = { 'jdtls', '-data', workspace },
+      cmd = cmd,
       root_dir = root,
       capabilities = require('blink.cmp').get_lsp_capabilities(),
       on_attach = on_attach,
       init_options = { bundles = bundles },
       settings = {
         java = {
+          settings = { url = prefs_for(root) }, -- nil for projects without exported preferences
           configuration = {
             updateBuildConfiguration = 'interactive',
             runtimes = runtimes,

@@ -89,6 +89,7 @@
           wrapProgram $out/bin/nvim \
           --prefix PATH : ${pkgs.lib.makeBinPath runtimeDeps} \
           --set DERNVIM_JDK17 ${pkgs.jdk17}/lib/openjdk \
+          --set DERNVIM_JDK25 ${pkgs.jdk25}/lib/openjdk \
           --set DERNVIM_JAVA_DEBUG ${pkgs.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server \
           --set DERNVIM_JAVA_TEST ${pkgs.vscode-extensions.vscjava.vscode-java-test}/share/vscode/extensions/vscjava.vscode-java-test/server
         '';
