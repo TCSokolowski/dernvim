@@ -48,6 +48,7 @@
         maven
         leiningen # Clojure (project.clj); clojure-lsp uses it for the classpath
         tinymist # Typst
+        elan # Lean 4 toolchain manager (provides lean, lake)
         ltex-ls-plus
 
         zathura # for lifepreview to work, we install this wonderful pdf viewer

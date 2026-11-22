@@ -22,7 +22,7 @@ init.lua              leader, then requires the modules below
 lua/config/           options, global keymaps, autocmds (incl. plugin build hooks)
 lua/plugins/init.lua  load order of the plugin modules
 lua/plugins/*.lua     ui, editor, git, telescope, completion, lsp, format, treesitter, obsidian
-lua/lang/*.lua        clojure (Conjure), scala (Metals), typst (preview, :OpenPdf)
+lua/lang/*.lua        clojure (Conjure), scala (Metals), typst (preview, :OpenPdf), lean (lean.nvim)
 ```
 
 Treesitter parsers are compiled on first launch into `stdpath('data')` with the
@@ -178,3 +178,17 @@ link and tag completion, backlinks, daily notes and search. Vaults are listed in
 | `<leader>ot` | Tags                           |
 | `<leader>od` | Today's daily note (`daily/`)  |
 | `<leader>ow` | Switch vault                   |
+
+## Lean 4
+
+`lean.nvim` provides the filetype, the Lean language server, the infoview
+(goals and messages) and unicode abbreviations (type `\alpha` for `α`). Key
+mappings are enabled; they start with `<LocalLeader>` (Space here), e.g.
+`<Space>i` toggles the infoview. See the
+[lean.nvim manual](https://github.com/Julian/lean.nvim/wiki/The-lean.nvim-Manual).
+
+The Nix wrapper includes `elan`, which downloads the toolchain named in a
+project's `lean-toolchain` file into `~/.elan` the first time you open it
+(network access required). Create a project in `:terminal` with
+`lake new myproject` (or `lake +leanprover-community/mathlib4:lean-toolchain new myproject math`
+for Mathlib) and run `lake exe cache get` there to fetch prebuilt Mathlib.
