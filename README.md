@@ -22,7 +22,8 @@ init.lua              leader, then requires the modules below
 lua/config/           options, global keymaps, autocmds (incl. plugin build hooks)
 lua/plugins/init.lua  load order of the plugin modules
 lua/plugins/*.lua     ui, editor, git, telescope, completion, lsp, format, treesitter, obsidian
-lua/lang/*.lua        clojure (Conjure), scala (Metals), typst (preview, :OpenPdf), lean (lean.nvim)
+lua/lang/*.lua        clojure (Conjure), scala (Metals), typst (preview, :OpenPdf), lean (lean.nvim),
+                      jupyter (molten, jupytext, quarto)
 ```
 
 Treesitter parsers are compiled on first launch into `stdpath('data')` with the
@@ -192,3 +193,56 @@ project's `lean-toolchain` file into `~/.elan` the first time you open it
 (network access required). Create a project in `:terminal` with
 `lake new myproject` (or `lake +leanprover-community/mathlib4:lean-toolchain new myproject math`
 for Mathlib) and run `lake exe cache get` there to fetch prebuilt Mathlib.
+
+## Jupyter notebooks
+
+`lua/lang/jupyter.lua` sets up editing and running `.ipynb` notebooks:
+
+- [jupytext.nvim](https://github.com/GCBallesteros/jupytext.nvim) opens a notebook
+  as Markdown (code cells become fenced `python` blocks) and converts it back on save.
+- [molten-nvim](https://github.com/benlubas/molten-nvim) runs cells in a Jupyter
+  kernel and shows their output below the cell, including plots (through
+  snacks.nvim; needs a Kitty-graphics terminal, see `<leader>tm` above).
+- [quarto-nvim](https://github.com/quarto-dev/quarto-nvim) and
+  [otter.nvim](https://github.com/jmbuhr/otter.nvim) run cells through molten and
+  provide basedpyright (completion, diagnostics, go to definition) inside the code
+  cells. Plain Markdown files, such as Obsidian notes, are left alone; `.qmd` files
+  get the same setup.
+
+Molten is a Python remote plugin. The Nix wrapper enables Neovim's Python provider
+with pynvim, jupyter_client and ipykernel, plus numpy,
+pandas and matplotlib for the default `python3` kernel. After molten is
+installed or updated, `:UpdateRemotePlugins` runs automatically. **Restart Neovim
+once afterwards.** `:checkhealth molten` and `:checkhealth provider` show problems.
+
+Opening a notebook starts the kernel named in its metadata, or one named after the
+active `$VIRTUAL_ENV`/`$CONDA_PREFIX`, and loads the outputs saved in the file.
+Otherwise, pick a kernel with `<Space>mi`. Saving writes the outputs of cells you
+ran back into the `.ipynb`. To use a project's own environment (and packages),
+register it as a kernel once from inside that environment:
+
+```sh
+pip install ipykernel
+python -m ipykernel install --user --name myproject
+```
+
+`:NewNotebook path/name` creates and opens an empty Python notebook.
+
+| Keys           | Action                               |
+| -------------- | ------------------------------------ |
+| `<Space>rc`    | Run cell                             |
+| `<Space>ra`    | Run cell and all above               |
+| `<Space>rb`    | Run cell and all below               |
+| `<Space>rA`    | Run all cells                        |
+| `<Space>rl`    | Run line                             |
+| `<Space>r`     | Run selection (Visual mode)          |
+| `]b` / `[b`    | Next / previous code cell            |
+| `<Space>mi`    | Start a kernel                       |
+| `<Space>mr`    | Restart kernel                       |
+| `<Space>mc`    | Interrupt kernel                     |
+| `<Space>mo`    | Enter output window (scroll, copy)   |
+| `<Space>mh`    | Hide output window                   |
+| `<Space>md`    | Delete output of cell                |
+| `<Space>mx`    | Open HTML output in browser          |
+
+These mappings exist only in notebook and Quarto buffers.

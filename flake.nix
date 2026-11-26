@@ -66,10 +66,31 @@
 
         mermaid-cli # mmdc: renders mermaid blocks for snacks.image
         imagemagick # magick: image conversion/identification for snacks.image
+
+        python3Packages.jupytext # .ipynb <-> Markdown for jupytext.nvim
       ];
+
+      # Python for Jupyter notebooks (lua/lang/jupyter.lua): Neovim's python3 provider, which
+      # hosts the molten-nvim remote plugin and runs the default `python3` kernel. Project
+      # environments can add their own kernels (`python -m ipykernel install --user --name NAME`).
+      notebookPythonPackages = ps:
+        with ps; [
+          jupyter-client # Talks to Jupyter kernels
+          ipykernel # The default python3 kernel
+          nbformat # Import/export cell outputs from/to .ipynb
+          cairosvg # SVG outputs as images
+          pillow # Image outputs
+          pyperclip # Copy cell outputs
+          numpy
+          pandas
+          matplotlib
+        ];
 
       # Wrap Neovim with the init.lua and dependencies
       kickstart-nvim = pkgs.neovim.override {
+        # The wrapper adds pynvim and sets g:python3_host_prog
+        withPython3 = true;
+        extraPython3Packages = notebookPythonPackages;
         configure = {
           customRC = ''
             lua vim.opt.rtp:prepend('${self}')

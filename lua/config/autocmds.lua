@@ -17,6 +17,21 @@ vim.api.nvim_create_autocmd('PackChanged', {
       vim.cmd 'TSUpdate'
       return
     end
+    -- Python remote plugin: (re)write the rplugin manifest; it is read at startup
+    if name == 'molten-nvim' then
+      if not ev.data.active then vim.cmd.packadd 'molten-nvim' end
+      -- :UpdateRemotePlugins is defined by a runtime plugin, which loads after init.lua
+      local function register()
+        vim.cmd 'UpdateRemotePlugins'
+        vim.notify('molten-nvim registered: restart Neovim to use it', vim.log.levels.INFO)
+      end
+      if vim.v.vim_did_enter == 1 then
+        register()
+      else
+        vim.api.nvim_create_autocmd('VimEnter', { once = true, callback = register })
+      end
+      return
+    end
     local cmd
     if name == 'telescope-fzf-native.nvim' and vim.fn.executable 'make' == 1 then
       cmd = { 'make' }
