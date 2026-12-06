@@ -91,10 +91,18 @@
         # The wrapper adds pynvim and sets g:python3_host_prog
         withPython3 = true;
         extraPython3Packages = notebookPythonPackages;
+        # Load the live config from stdpath('config') (~/.config/nvim, a symlink to the
+        # ~/dev/dernvim checkout) so edits apply on restart, without a rebuild. Without a
+        # checkout, fall back to the copy of this flake baked into the package.
         configure = {
           customRC = ''
-            lua vim.opt.rtp:prepend('${self}')
-            luafile ${./init.lua}
+            lua << EOF
+            local live = vim.fn.stdpath('config')
+            local root = vim.uv.fs_stat(live .. '/init.lua') and live or '${self}'
+            vim.opt.rtp:prepend(root)
+            vim.env.MYVIMRC = root .. '/init.lua'
+            dofile(vim.env.MYVIMRC)
+            EOF
           '';
         };
       };
