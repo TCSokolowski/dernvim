@@ -2,8 +2,13 @@
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
--- Babashka scripts use the same tooling as Clojure source files.
-vim.filetype.add { extension = { bb = 'clojure' } }
+-- Babashka scripts use the same tooling as Clojure source files; .fl is Formulang.
+vim.filetype.add {
+  extension = {
+    bb = 'clojure',
+    fl = 'formulang',
+  },
+}
 
 vim.o.number = true
 vim.o.relativenumber = true

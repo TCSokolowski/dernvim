@@ -115,6 +115,13 @@ local servers = {
 
   stylua = {}, -- Used to format Lua code
 
+  -- Formulang (local dev checkout)
+  formulang = {
+    cmd = { vim.fn.expand '~/dev/formulang/formulang', 'lsp' },
+    filetypes = { 'formulang' },
+    root_markers = { '.git', 'project.scala' },
+  },
+
   -- Special Lua Config, as recommended by neovim help docs
   lua_ls = {
     on_init = function(client)
