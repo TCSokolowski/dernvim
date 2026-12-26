@@ -129,6 +129,17 @@ tutorial and `:help conjure` for connection and mapping details.
 Keep nREPL bound to localhost: it allows arbitrary code execution. Shut down
 servers in their terminal with Ctrl-C when finished.
 
+## Ska
+
+`.ska` files use `ska lsp` and evaluate through Conjure with `ska nrepl-server`;
+`ska` must be on the `PATH`. Opening a file connects to a Ska server listening on
+the project's `.nrepl-port`, or starts one in the project root and stops it on exit.
+If another nREPL server owns that file, nothing is started.
+
+The `<localleader>` evaluation mappings (`ee`, `er`, `eb`, `ef`) work as in Clojure;
+`cs`, `cS` and `cr` start, stop and restart the server. Restarting also ends a runaway
+evaluation, but only if Neovim started the server. `.sc` files stay with Metals.
+
 ## Scala / Metals
 
 Metals is available inside the wrapped Neovim. To also make the `metals`

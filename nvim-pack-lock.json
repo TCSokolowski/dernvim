@@ -18,6 +18,10 @@
       "rev": "016802de402556da54c36bd7359b441266b01cdd",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "conjure": {
+      "rev": "b23c76a8c874fe7ac5ad95255efc66173b049088",
+      "src": "https://github.com/Olical/conjure"
+    },
     "conjure-cider": {
       "rev": "2551df5d656c704f4c53281827f9a25024326ed7",
       "src": "git@github.com:ToSokolowski/conjure-cider.git"

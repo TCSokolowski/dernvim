@@ -3,10 +3,12 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 -- Babashka scripts use the same tooling as Clojure source files; .fl is Formulang.
+-- .ska gets its own filetype (not scala) so that Metals doesn't attach to Ska scripts.
 vim.filetype.add {
   extension = {
     bb = 'clojure',
     fl = 'formulang',
+    ska = 'ska',
   },
 }
 

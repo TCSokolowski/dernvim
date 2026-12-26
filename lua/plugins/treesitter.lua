@@ -35,6 +35,9 @@ local parsers = {
 -- Installs missing parsers asynchronously; already installed ones are skipped.
 require('nvim-treesitter').install(parsers)
 
+-- Ska is a subset of Scala 3.
+vim.treesitter.language.register('scala', 'ska')
+
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('dernvim-treesitter', { clear = true }),
   callback = function(ev)

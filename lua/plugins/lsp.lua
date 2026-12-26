@@ -122,6 +122,17 @@ local servers = {
     root_markers = { '.git', 'project.scala' },
   },
 
+  -- Ska scripts; `ska` comes from the system PATH, not the Nix wrapper
+  ska = {
+    cmd = { 'ska', 'lsp' },
+    filetypes = { 'ska' },
+    root_dir = function(bufnr, on_dir)
+      -- Conjure's log buffer is a .ska file too; it isn't a script.
+      if vim.api.nvim_buf_get_name(bufnr):match 'conjure%-log' then return end
+      on_dir(vim.fs.root(bufnr, { 'ska.ska', '.git' }))
+    end,
+  },
+
   -- Special Lua Config, as recommended by neovim help docs
   lua_ls = {
     on_init = function(client)

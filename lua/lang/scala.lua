@@ -9,11 +9,13 @@ function M.is_project(buf) return vim.fs.root(buf, M.root_markers) ~= nil end
 
 -- Conjure evaluates Scala through a long-running REPL (lua/conjure/client/scala/stdio.lua):
 -- <localleader>ee / er / eb / ef as in Clojure, cs/cS/cr to start/stop/restart.
--- conjure#filetypes replaces Conjure's default list, so it repeats it plus scala.
+-- Ska scripts use `ska nrepl-server` instead (lua/conjure/client/ska/nrepl.lua).
+-- conjure#filetypes replaces Conjure's default list, so it repeats it plus scala and ska.
 vim.g['conjure#filetype#scala'] = 'conjure.client.scala.stdio'
+vim.g['conjure#filetype#ska'] = 'conjure.client.ska.nrepl'
 vim.g['conjure#filetypes'] = {
   'clojure', 'elixir', 'fennel', 'janet', 'javascript', 'hy', 'julia', 'racket', 'scheme', 'lua',
-  'lisp', 'python', 'ruby', 'rust', 'sql', 'typescript', 'php', 'r', 'picolisp', 'scala',
+  'lisp', 'python', 'ruby', 'rust', 'sql', 'typescript', 'php', 'r', 'picolisp', 'scala', 'ska',
 }
 
 vim.pack.add { 'https://github.com/nvim-lua/plenary.nvim' }
